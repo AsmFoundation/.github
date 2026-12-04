@@ -30,13 +30,13 @@ Allowing transparent integration into most programming languages.
 
 | Project | What it is | State |
 |---|---|---|
-| **[AsmSdk](https://github.com/AsmFoundation/AsmSdk)** | SDK toolchain that builds native binaries from assembly with `dotnet build` for Windows, Linux and macOS on x64 and ARM64, and WebAssembly. | **0.4.0** |
+| **[AsmSdk](https://github.com/AsmFoundation/AsmSdk)** | SDK toolchain that builds native binaries from assembly with `dotnet build` for Windows, Linux and macOS on x64 and ARM64, and WebAssembly. | **0.5.0** |
 | **[HttpAsm](https://github.com/AsmFoundation/HttpAsm)** | A complete HTTP networking library in cross-platform assembly: HTTP/1.1, HTTP/2 and HTTP/3 with QUIC and TLS | in&nbsp;development (M1&nbsp;done) |
 | **[GrpcAsm](https://github.com/AsmFoundation/GrpcAsm)** | A gRPC server and client in assembly, with NASM, C and .NET APIs | in&nbsp;development |
 | **StorageAsm** | Object storage over gRPC | in design |
 | **ContainersAsm** | A container runtime and shim in assembly, and LinuxAsmOS images | in&nbsp;development |
 | **[KvAsm](https://github.com/AsmFoundation/KvAsm)** | A gRPC key-value server | **0.3.0** |
-| **[AsmClaudeMarketplace](https://github.com/AsmFoundation/AsmClaudeMarketplace)** | Claude Code plugins for this ecosystem | asmsdk **0.4.0** |
+| **[AsmClaudeMarketplace](https://github.com/AsmFoundation/AsmClaudeMarketplace)** | Claude Code plugins for this ecosystem | asmsdk **0.5.0** |
 
 The measurements, one core first, are on the [Benchmarks](https://asmfoundation.github.io/benchmarks/)
 page, each with the run behind it.
@@ -46,7 +46,7 @@ page, each with the run behind it.
 | Language | How it works with the foundation | Examples |
 |---|---|---|
 | **Assembly** | Every project is written in it: NASM for x64, GNU syntax for ARM64, LLVM's for WebAssembly, built with `dotnet build` as `.asmproj` projects that reference each other and ship as NuGet packages | [AsmSdk's samples](https://github.com/AsmFoundation/AsmSdk/tree/main/samples), [GrpcAsm's Greeter](https://github.com/AsmFoundation/GrpcAsm/tree/main/samples/Greeter), [HttpAsm's Hello](https://github.com/AsmFoundation/HttpAsm/tree/main/samples/Hello) |
-| **.NET** (C#), first&nbsp;class | A `ProjectReference` or `PackageReference` to an .asmproj (asm project) brings each platform's binary and the C# bindings the SDK writes from its `PROTO` lines. GrpcAsm runs your grpc-dotnet service classes, and KvAsm has a NuGet client | [Crc32C](https://asmfoundation.github.io/AsmSdk/examples/crc32c.html), [GreeterNet](https://github.com/AsmFoundation/GrpcAsm/tree/main/samples/GreeterNet), [KvAsm.Client](https://github.com/AsmFoundation/KvAsm/tree/main/client/dotnet) |
+| **.NET** (C#, F#, Visual Basic), first&nbsp;class | A `ProjectReference` or `PackageReference` to an .asmproj (asm project), also through wrapper packages, brings each platform's binary, and the C# and F# bindings the SDK writes from its `PROTO` lines. GrpcAsm runs your grpc-dotnet service classes, and KvAsm has a NuGet client | [Crc32C](https://asmfoundation.github.io/AsmSdk/examples/crc32c.html), [GreeterNet](https://github.com/AsmFoundation/GrpcAsm/tree/main/samples/GreeterNet), [KvAsm.Client](https://github.com/AsmFoundation/KvAsm/tree/main/client/dotnet) |
 | **C and C++** | Plain C ABI libraries, shared or static, with a header the SDK writes (`<name>.h`); GrpcAsm and HttpAsm have C APIs | [GreeterC](https://github.com/AsmFoundation/GrpcAsm/tree/main/samples/GreeterC), [Crc32C from C++](https://asmfoundation.github.io/AsmSdk/examples/callers.html#c) |
 | **Python** | `ctypes`, or `cffi` reading the same header; GrpcAsm's Python API is next | [a package around Crc32C](https://asmfoundation.github.io/AsmSdk/examples/callers.html#python-a-package-with-the-library-in-its-wheel), [a KvAsm client](https://github.com/AsmFoundation/KvAsm/tree/main/examples/python) |
 | **Rust, Go, Zig** | Their C FFI (`extern "C"`, cgo, Zig's translate-c) over the same libraries | Crc32C from [Rust](https://asmfoundation.github.io/AsmSdk/examples/callers.html#rust), [Go](https://asmfoundation.github.io/AsmSdk/examples/callers.html#go) and [Zig](https://asmfoundation.github.io/AsmSdk/examples/callers.html#zig) |
@@ -60,7 +60,7 @@ docker run --rm -p 50051:50051 ghcr.io/asmfoundation/kvasm:0.3.0
 ```
 
 ```json
-{ "msbuild-sdks": { "AsmFoundation.Sdk": "0.4.0" } }
+{ "msbuild-sdks": { "AsmFoundation.Sdk": "0.5.0" } }
 ```
 
 ```sh
