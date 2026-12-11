@@ -31,7 +31,7 @@ Allowing transparent integration into most programming languages.
 | Project | What it is | State |
 |---|---|---|
 | **[AsmSdk](https://github.com/AsmFoundation/AsmSdk)** | SDK toolchain that builds native binaries from assembly with `dotnet build` for Windows, Linux and macOS on x64 and ARM64, and WebAssembly. | **0.5.0** |
-| **[HttpAsm](https://github.com/AsmFoundation/HttpAsm)** | A complete HTTP networking library in cross-platform assembly: HTTP/1.1, HTTP/2 and HTTP/3 with QUIC and TLS | in&nbsp;development (M1&nbsp;done) |
+| **[HttpAsm](https://github.com/AsmFoundation/HttpAsm)** | A complete HTTP networking library in cross-platform assembly: HTTP/1.1, HTTP/2 and HTTP/3 with QUIC and TLS | in&nbsp;development (M1&ndash;M4&nbsp;done) |
 | **[GrpcAsm](https://github.com/AsmFoundation/GrpcAsm)** | A gRPC server and client in assembly, with NASM, C and .NET APIs | in&nbsp;development |
 | **StorageAsm** | Object storage over gRPC | in design |
 | **ContainersAsm** | A container runtime and shim in assembly, and LinuxAsmOS images | in&nbsp;development |
